@@ -1,0 +1,5 @@
+NAME="AEGIS OS"
+VERSION="0.1.0"
+VERSION_CODENAME="prototype"
+BASE="Debian 13 (Trixie)"
+ARCHITECTURE="amd64"

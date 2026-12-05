@@ -1,0 +1,41 @@
+#!/bin/sh
+set -e
+
+if ! getent group aegis-guardian >/dev/null; then
+    addgroup --system aegis-guardian
+fi
+
+if ! getent passwd aegis-guardian >/dev/null; then
+    adduser --system \
+        --ingroup aegis-guardian \
+        --no-create-home \
+        --home /var/lib/aegis-guardian \
+        --shell /usr/sbin/nologin \
+        aegis-guardian
+fi
+
+install -d -o aegis-guardian -g aegis-guardian -m 0750 \
+    /var/lib/aegis-guardian
+
+install -d -o aegis-guardian -g aegis-guardian -m 0750 \
+    /var/log/aegis-guardian
+
+install -o aegis-guardian -g aegis-guardian -m 0640 \
+    /opt/aegis/guardian/policies/default.json \
+    /var/lib/aegis-guardian/default.json
+
+if ! getent group aegis-network >/dev/null; then
+    addgroup --system aegis-network
+fi
+
+if ! getent passwd aegis-network >/dev/null; then
+    adduser --system \
+        --ingroup aegis-network \
+        --no-create-home \
+        --home /var/lib/aegis-network \
+        --shell /usr/sbin/nologin \
+        aegis-network
+fi
+
+install -d -o aegis-network -g aegis-network -m 0750 \
+    /var/log/aegis-network-guardian

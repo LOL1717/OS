@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+lb config noauto \
+    --mode debian \
+    --distribution trixie \
+    --architectures amd64 \
+    --binary-images iso-hybrid \
+    --bootappend-live "boot=live components hostname=aegis username=aegis user-fullname=AEGIS locales=en_US.UTF-8 keyboard-layouts=us apparmor=1 security=apparmor" \
+    --iso-application "AEGIS OS" \
+    --iso-publisher "AEGIS Project" \
+    --iso-volume "AEGIS_010" \
+    --archive-areas "main contrib non-free-firmware" \
+    --debian-installer false \
+    --apt-recommends true \
+    "${@}"

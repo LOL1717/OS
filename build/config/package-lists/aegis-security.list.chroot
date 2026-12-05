@@ -1,0 +1,6 @@
+apparmor
+apparmor-utils
+nftables
+auditd
+cryptsetup
+cryptsetup-initramfs

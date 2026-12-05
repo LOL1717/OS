@@ -1,0 +1,36 @@
+[Unit]
+Description=AEGIS Privacy Guardian
+After=local-fs.target
+Wants=local-fs.target
+
+[Service]
+Type=simple
+User=aegis-guardian
+Group=aegis-guardian
+WorkingDirectory=/opt/aegis
+
+Environment=PYTHONPATH=/opt/aegis
+Environment=AEGIS_POLICY_FILE=/var/lib/aegis-guardian/default.json
+Environment=AEGIS_EVENT_LOG=/var/log/aegis-guardian/events.jsonl
+
+ExecStart=/usr/bin/uvicorn guardian.backend.main:app --host 127.0.0.1 --port 8765
+
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+ReadWritePaths=/var/lib/aegis-guardian
+ReadWritePaths=/var/log/aegis-guardian
+
+[Install]
+WantedBy=multi-user.target

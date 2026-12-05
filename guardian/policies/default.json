@@ -1,0 +1,14 @@
+{
+  "default": "deny",
+  "applications": {
+    "org.mozilla.firefox": {
+      "network": "allow"
+    },
+    "org.gnome.calculator": {
+      "network": "deny"
+    },
+    "org.aegis.system-monitor": {
+      "network": "allow"
+    }
+  }
+}

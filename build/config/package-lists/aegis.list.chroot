@@ -1,0 +1,32 @@
+# Desktop
+task-gnome-desktop
+gnome-terminal
+network-manager
+
+# Live system
+live-boot
+live-config
+live-config-systemd
+
+# Security foundation
+apparmor
+apparmor-utils
+nftables
+
+# Essential utilities
+sudo
+curl
+wget
+vim
+less
+git
+ca-certificates
+
+# Runtime
+python3
+python3-venv
+
+# AEGIS Privacy Guardian API
+python3-fastapi
+python3-uvicorn
+python3-psutil

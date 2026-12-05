@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+echo "AEGIS OS: Set a password for the aegis account."
+passwd aegis
