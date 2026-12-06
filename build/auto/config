@@ -5,6 +5,8 @@ lb config noauto \
     --mode debian \
     --distribution trixie \
     --architectures amd64 \
+    --security false \
+    --firmware-chroot false \
     --binary-images iso-hybrid \
     --bootappend-live "boot=live components hostname=aegis username=aegis user-fullname=AEGIS locales=en_US.UTF-8 keyboard-layouts=us apparmor=1 security=apparmor" \
     --iso-application "AEGIS OS" \

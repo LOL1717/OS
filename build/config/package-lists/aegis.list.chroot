@@ -26,6 +26,9 @@ ca-certificates
 python3
 python3-venv
 
+# Firmware
+firmware-linux
+
 # AEGIS Privacy Guardian API
 python3-fastapi
 python3-uvicorn
